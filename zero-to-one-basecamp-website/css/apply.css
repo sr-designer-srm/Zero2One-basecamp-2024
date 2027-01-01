@@ -1,0 +1,60 @@
+/* Apply dialog (index.html) and demo payment page (pay.html). Load after tokens.css and style.css. */
+html.ap-lock{overflow:hidden}
+.ap{width:min(920px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:28px;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 40px 120px #0b0d1799}
+.ap::backdrop{background:#0b0d17d1}
+.ap[open]{animation:ap-in .5s var(--ease-out)}.ap[open]::backdrop{animation:ap-fade .3s}
+@keyframes ap-in{from{opacity:0;transform:translateY(34px) scale(.97)}}@keyframes ap-fade{from{opacity:0}}
+.ap-grid{display:grid;grid-template-columns:350px 1fr;min-height:min(500px,calc(100dvh - 28px))}
+.ap-climb{position:relative;overflow:hidden;background:linear-gradient(180deg,#151927,#0b0d17);color:var(--paper);padding:30px 30px 0;display:flex;flex-direction:column}
+.ap-climb::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 42% at 55% 66%,#ff5a3680,#c2341330 55%,#c2341300);opacity:calc(.4 + var(--p,0)*.006);transition:opacity 1s}
+.ap-climb canvas{position:absolute;inset:0;width:100%;height:100%}.ap-climb b,.ap-climb p{position:relative}.ap-climb:not(.no-gl) svg{display:none}.ap-climb.no-gl canvas{display:none}
+.ap-climb b{font-size:25px;line-height:1.15;letter-spacing:-.04em;font-weight:600}.ap-climb p{margin-top:10px;color:var(--mut);font-size:15px;line-height:1.5}
+.ap-climb svg{display:block;width:calc(100% + 60px);margin:auto -30px 0;height:auto}
+.ap-route{fill:none;stroke:#ffffff3d;stroke-width:3;stroke-dasharray:.1 9;stroke-linecap:round}
+.ap-done{fill:none;stroke:var(--or);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0));transition:stroke-dashoffset .8s var(--ease-out)}
+.ap-flag{transition:transform .8s var(--ease-out)}
+.ap form{display:flex;flex-direction:column;padding:24px 34px 28px;min-width:0;overflow:auto;max-height:calc(100dvh - 28px)}
+.ap-top{display:flex;align-items:center;justify-content:space-between;color:var(--g);font-size:15px;font-weight:500}
+.ap-x{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}.ap-x:hover{background:#0b0d1712}
+.ap fieldset{border:0;margin:0;padding:26px 0 24px;min-width:0;flex:1}.js .ap fieldset:not(.on){display:none}.ap fieldset.on{animation:ap-step .45s var(--ease-out)}
+@keyframes ap-step{from{opacity:0;transform:translateX(22px)}}
+.ap legend,.ap .ap-q{display:block;padding:0;font-size:clamp(26px,3vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+.ap legend{float:left;width:100%}.ap legend+*{clear:both}
+.ap-hint{margin-top:10px;color:var(--g2);font-size:16px;line-height:1.5}
+.ap-in{display:block;width:100%;height:62px;margin-top:22px;padding:0 20px;border:2px solid #0b0d1759;border-radius:16px;background:#fff;color:var(--ink);font:500 21px var(--font-body);letter-spacing:-.015em}.ap-in::placeholder{color:#6b7080;font-weight:400}.ap-in:focus{outline:3px solid #ff5a3666;outline-offset:0;border-color:var(--ord)}
+.ap-in[aria-invalid=true]{border-color:#b3180c}
+.ap fieldset .ap-opts{padding-top:20px;margin-top:0}.ap-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.ap-opts label{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:9px 14px;border:2px solid #0b0d1726;border-radius:16px;background:#fff;font-weight:600;font-size:16px;line-height:1.25;letter-spacing:-.015em;cursor:pointer;transition:border-color .2s,background .2s}
+.ap-opts label:hover{border-color:#0b0d1773}.ap-opts input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #6b7080;border-radius:50%;transition:border .2s}.ap-opts input:checked{border:7px solid var(--ord)}.ap-opts label:has(:checked){border-color:var(--ord);background:#ffece4}.ap-opts label:has(:focus-visible){outline:3px solid var(--or);outline-offset:2px}.ap-opts input:focus-visible{outline:0}
+.ap-err{min-height:24px;margin-top:9px;color:#b3180c;font-size:15px;font-weight:600}
+.ap-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}.ap-foot .btn{margin-left:auto}.ap-foot [hidden]{display:none}
+.ap-back{height:54px;padding:0 14px 0 4px;border:0;background:none;color:var(--g2);font:600 16px var(--font-head);cursor:pointer}.ap-back:hover{color:var(--ink)}
+@media(max-width:760px){.ap-grid{grid-template-columns:1fr;min-height:0}.ap-climb{padding:0;height:168px}.ap-climb b,.ap-climb p{display:none}.ap-climb svg{position:absolute;left:0;bottom:0;width:100%;margin:0;transform:translateY(calc(var(--p,0)*1.1px));transition:transform .8s var(--ease-out)}.ap form{padding:12px 20px 20px;max-height:calc(100dvh - 196px)}.ap fieldset{padding:12px 0 12px}.ap-in{margin-top:16px;height:58px}.ap-foot .btn{padding:0 18px}}
+@media(max-width:400px){.ap-opts{gap:8px}.ap-opts label{padding:8px 10px;gap:9px;font-size:15px}}
+
+/* payment page */
+.pay{min-height:100dvh;background:linear-gradient(180deg,var(--paper) 45%,#ffdccf);color:var(--ink)}
+.pay-demo{background:var(--ink);color:var(--paper);text-align:center;padding:11px 20px;font-size:15px;font-weight:500}.pay-demo b{color:var(--or)}
+.pay-wrap{max-width:1040px;margin:0 auto;padding:26px 20px 70px}
+.pay-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.pay-head a:not(.brand){color:var(--ink);font-weight:600;font-size:15px;padding:10px 0}.pay .brand i{color:var(--ord)}
+.pay h1{font-size:clamp(34px,4.6vw,56px);margin:clamp(26px,5vw,52px) 0 clamp(22px,3vw,34px)}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.pay-tk{position:relative;border-radius:28px;background:var(--ink);color:var(--paper);padding:30px 30px 26px;box-shadow:0 30px 60px -24px #0b0d1780}
+.pay-tk h2{font-size:26px;letter-spacing:-.04em}.pay-tk>p{margin-top:6px;color:var(--mut);font-size:16px}
+.pay-tk dl{display:grid;grid-template-columns:auto 1fr;gap:11px 20px;margin:24px 0 0;font-size:16px}.pay-tk dt{color:var(--mut)}.pay-tk dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.pay-tear{position:relative;margin:24px -30px 20px;border-top:2px dashed #ffffff40}.pay-tear::before,.pay-tear::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--paper)}.pay-tear::before{left:-13px}.pay-tear::after{right:-13px}
+.pay-sum{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-weight:600;font-size:18px}.pay-sum strong{font-size:40px;letter-spacing:-.05em;line-height:1;color:var(--or)}.pay-tk small{display:block;margin-top:14px;font-size:15px;line-height:1.5;color:var(--mut)}
+.pay-card{border-radius:28px;background:#fff;padding:28px 28px 26px;box-shadow:0 24px 60px -30px #0b0d1759}.pay-card fieldset{border:0;margin:0;padding:0}.pay-card legend{padding:0;font-size:22px;font-weight:600;letter-spacing:-.035em}.pay-card .ap-opts{grid-template-columns:1fr}.pay-card .ap-opts small{display:block;font-weight:400;font-size:15px;color:var(--g2);letter-spacing:0}
+.pay-card .btn{width:100%;margin-top:22px}.pay-card .btn[disabled]{opacity:.7;cursor:progress}.pay-card>form>p{margin-top:14px;font-size:15px;color:var(--g2);text-align:center}
+.pay [hidden]{display:none!important}
+.pay-ok{max-width:680px;margin:clamp(30px,6vw,70px) auto 0;text-align:center}.pay-ok svg{width:132px;height:132px;margin:0 auto;display:block}.pay-ok h1{margin:22px 0 12px;outline:0;overflow-wrap:anywhere}.pay-ok>p{font-size:18px;color:var(--g2)}
+.pay-ok ol{list-style:none;counter-reset:n;text-align:left;margin:30px 0;padding:8px 26px;border-radius:24px;background:#fff}.pay-ok li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:15px 0;font-size:17px;line-height:1.45}.pay-ok li+li{border-top:1px solid var(--line-paper)}.pay-ok li::before{content:counter(n);font-weight:700;color:var(--ord)}
+.pay-ring{stroke-dasharray:100;animation:pay-draw 1s var(--ease-out) both}.pay-pole{transform-origin:50% 78%;animation:pay-up .7s .55s var(--ease-out) both}@keyframes pay-draw{from{stroke-dashoffset:100}}@keyframes pay-up{from{transform:scaleY(0)}}
+@media(max-width:760px){.pay-grid{grid-template-columns:1fr}.pay-tk{padding:24px 22px}.pay-tear{margin-left:-22px;margin-right:-22px}.pay-card{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){.ap[open],.ap fieldset.on,.pay-ring,.pay-pole{animation:none}.ap-done,.ap-flag,.ap-climb svg{transition:none}}
+
+/* WhatsApp button (js/whatsapp.js), on both pages */
+.wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--paper);color:#1da851;box-shadow:0 0 0 1px #0b0d1714,0 6px 16px -6px #0b0d1740;transition:background .2s}
+.wa:hover{background:#fff}.wa:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wa-note{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 66px);z-index:45;width:min(290px,calc(100vw - 40px));padding:14px 16px;border-radius:16px;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.45;box-shadow:0 14px 34px -8px #0b0d1799;visibility:hidden;opacity:0}.wa-note.on{visibility:visible;opacity:1}.wa-note a{color:var(--or)}
+@media(max-width:760px){footer .base{padding-right:92px}}

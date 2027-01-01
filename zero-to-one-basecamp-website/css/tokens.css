@@ -1,0 +1,35 @@
+/* Zero to One Basecamp design tokens. Values come from the live site's stylesheet. */
+:root{
+  /* grounds */
+  --ink:#0b0d17; --paper:#f4f2ed; --card:#1a1e2c;
+  /* accent: --or on ink, --ord on paper */
+  --or:#ff5a36; --ord:#c23413;
+  /* text and lines */
+  --mut:#b8bbc6; --mut2:#9a9eab; --g:#5a5f6e; --g2:#3f4453; --line:#2a2f40; --line-paper:#d8d2c5;
+  /* type */
+  --font-head:Inter,system-ui,sans-serif; --font-logo:Sora,system-ui,sans-serif; --font-body:Inter,system-ui,sans-serif;
+  --h1:clamp(32px,4.1vw,56px); --h2:clamp(30px,4vw,52px); --track-head:-.045em; --track-label:.3em;
+  /* shape */
+  --r-chip:10px; --r-card:18px; --r-ticket:28px; --r-pill:999px;
+  --wrap:1440px; --gutter:6vw;
+  /* motion */
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--font-body)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{margin:0;font-family:var(--font-head);letter-spacing:var(--track-head)}
+h1{font-size:var(--h1);font-weight:600;line-height:1.04} h1 b{font-weight:600;color:var(--or)}
+h2{font-size:var(--h2);font-weight:600;line-height:1.04} h2 em{font-style:normal;color:var(--or)}
+.light{background:var(--paper);color:var(--ink)} .light h2 em,.light .eyebrow{color:var(--ord)}
+.eyebrow{font:600 13px var(--font-head);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--or)}
+/* Buttons: soft top light, a crisp edge and a layered shadow. .stub adds the tear-off price. */
+.btn{--c1:#ff7350;--c2:#ff5230;--edge:#c23413;--glow:#ff5a3659;display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 24px;border:0;border-radius:14px;color:var(--ink);background:linear-gradient(var(--c1),var(--c2));font:600 16px/1 var(--font-head);letter-spacing:-.015em;text-decoration:none;cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 #ffffff73,inset 0 0 0 1px #c2341340,0 1px 0 var(--edge),0 2px 4px #0b0d1729,0 12px 26px -6px var(--glow)}
+.btn.dark{--c1:#252a3b;--c2:#0b0d17;--edge:#000;--glow:#0b0d1773;color:var(--paper);box-shadow:inset 0 1px 0 #ffffff38,0 1px 0 var(--edge),0 2px 4px #0b0d1733,0 14px 28px -6px var(--glow)}
+.btn.line{--c1:#fff;--c2:#f7f5f1;--glow:#0b0d1733;box-shadow:inset 0 0 0 1px #0b0d171f,0 1px 0 #0b0d1726,0 2px 4px #0b0d1714,0 12px 24px -8px var(--glow)}
+.btn.small{height:44px;padding:0 18px;font-size:15px;border-radius:12px}
+.btn.stub .amt{align-self:stretch;display:flex;align-items:center;margin-left:20px;padding-left:18px;border-left:2px dashed #0b0d1759;font-weight:700;font-variant-numeric:tabular-nums}.btn.stub.dark .amt{border-color:#f4f2ed59;color:var(--or)}
+/* Logo lockup: <a class="brand"><img src="assets/brand/mark-on-ink.svg" alt=""><span><b>Zero to One</b><i>BASECAMP</i></span></a> */
+.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none} .brand img{width:38px;height:38px}
+.brand b{display:block;font:700 24px/1 var(--font-logo);letter-spacing:-.045em}
+.brand i{display:block;margin-top:4px;font:600 9px var(--font-logo);letter-spacing:.6em;color:var(--or)}
